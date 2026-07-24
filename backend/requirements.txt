@@ -1,9 +1,0 @@
-fastapi
-uvicorn
-sqlalchemy
-python-multipart
-pillow
-opencv-python
-numpy
-insightface
-onnxruntime
