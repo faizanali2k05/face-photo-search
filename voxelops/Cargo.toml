@@ -1,0 +1,12 @@
+[package]
+name = "voxelops"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.75"
+license = "MIT OR Apache-2.0"
+description = "Processing of dense voxel grids for scientific/medical data: thresholding, morphology (erode/dilate), and surface mesh extraction."
+keywords = ["voxel", "volume", "morphology", "mesh", "medical-imaging"]
+categories = ["science", "algorithms", "graphics"]
+repository = "https://github.com/yourname/voxelops"
+
+[dependencies]
