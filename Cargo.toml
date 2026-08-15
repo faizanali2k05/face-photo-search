@@ -1,3 +1,21 @@
-[workspace]
-resolver = "2"
-members = ["anystash", "segfen", "voxelops", "ogc-gml", "sentencize"]
+[package]
+name = "voxelops"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.75"
+license = "MIT OR Apache-2.0"
+description = "Processing of dense voxel grids for scientific/medical data: thresholding, morphology (erode/dilate), and surface mesh extraction."
+keywords = ["voxel", "volume", "morphology", "mesh", "medical-imaging"]
+categories = ["science", "algorithms", "graphics"]
+repository = "https://github.com/faizanali2k05/voxelops"
+documentation = "https://docs.rs/voxelops"
+homepage = "https://github.com/faizanali2k05/voxelops"
+readme = "README.md"
+authors = ["faizanali2k05"]
+exclude = ["/.github", "/.gitignore"]
+
+[dependencies]
+
+[package.metadata.docs.rs]
+all-features = true
+rustdoc-args = ["--cfg", "docsrs"]

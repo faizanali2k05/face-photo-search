@@ -31,6 +31,21 @@
 //! let obj = mesh.to_obj();
 //! assert!(obj.starts_with("v "));
 //! ```
+//!
+//! # Conventions
+//!
+//! - Voxel data is stored **x-fastest** (row-major over `[z][y][x]`);
+//!   [`VoxelGrid::as_slice`] exposes it in that order for interop with existing
+//!   volume readers.
+//! - Indexing is `grid[[x, y, z]]`; use [`VoxelGrid::get`] for a bounds-checked
+//!   [`Option`].
+//! - Erosion treats out-of-bounds as background, so voxels touching the grid
+//!   boundary always erode.
+//! - Mesh vertices sit on **grid corners**, not voxel centres, and are placed
+//!   at `origin + index * spacing`. A single voxel therefore yields a closed
+//!   cube of 8 vertices and 12 triangles.
+//!
+//! The crate has no dependencies and forbids `unsafe`.
 
 #![deny(missing_docs)]
 #![forbid(unsafe_code)]
@@ -259,7 +274,7 @@ impl Mask {
         let mut lookup: HashMap<[usize; 3], u32> = HashMap::new();
         let mut tris: Vec<[u32; 3]> = Vec::new();
 
-        let mut vertex = |lookup: &mut HashMap<[usize; 3], u32>,
+        let vertex = |lookup: &mut HashMap<[usize; 3], u32>,
                           verts: &mut Vec<[f64; 3]>,
                           gp: [usize; 3]| {
             *lookup.entry(gp).or_insert_with(|| {
